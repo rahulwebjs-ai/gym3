@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE GYM — India's #1 Premium Fitness | 3-Day Free Trial</title>
+<meta name="description" content="THE GYM — India's most trusted fitness brand. 50+ locations, ISO certified, expert Indian trainers. Join 15,000+ transformed members. Start your free trial today.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:ital,opsz,wght@0,14..32,200;0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;1,14..32,300&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/css/lightgallery-bundle.min.css">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#050505;--bg-2:#0a0a0a;--bg-3:#0f0f0f;--bg-card:#0c0c0c;
+  --text:#f3f3f3;--text-2:#999;--text-3:#2a2a2a;
+  --red:#e63946;--red-l:#ff6b6b;--red-d:#c1121f;
+  --red-dim:rgba(230,57,70,.08);--red-glow:rgba(230,57,70,.3);
+  --gold:#f59e0b;--green:#10b981;
+  --border:rgba(230,57,70,.12);--border-2:rgba(243,243,243,.05);
+  --ease:cubic-bezier(.25,.46,.45,.94);
+  --display:'Bebas Neue',sans-serif;--display2:'Rajdhani',sans-serif;
+  --body:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{font-size:16px;scroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--red) var(--bg)}
+body{
+  background:var(--bg);color:var(--text);font-family:var(--body);
+  font-weight:400;line-height:1.6;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;cursor:crosshair
+}
+@media(max-width:768px){body{cursor:auto}}
+img{max-width:100%;height:auto;display:block}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;background:none;font-family:var(--body);color:var(--text)}
+input,select,textarea{font-family:var(--body);color:var(--text);background:var(--bg-3);border:1px solid var(--border-2)}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:0}
+
+/* CUSTOM HOVER EFFECTS - Pure CSS */
+.hover-underline{
+  position:relative;display:inline-block
+}
+.hover-underline::after{
+  content:'';position:absolute;bottom:0;left:0;width:0;height:1.5px;
+  background:var(--red);transition:width .4s var(--ease)
+}
+.hover-underline:hover::after{width:100%}
+
+.hover-lift{
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease)
+}
+.hover-lift:hover{
+  transform:translateY(-4px);
+  box-shadow:0 20px 60px rgba(230,57,70,.08)
+}
+
+.hover-glow{
+  transition:all .4s var(--ease),box-shadow .4s var(--ease)
+}
+.hover-glow:hover{
+  border-color:var(--red);
+  box-shadow:0 0 30px var(--red-dim),inset 0 0 30px var(--red-dim)
+}
+
+.hover-scale-img img{
+  transition:transform .7s var(--ease),filter .7s var(--ease)
+}
+.hover-scale-img:hover img{
+  transform:scale(1.06);
+  filter:brightness(.75) contrast(1.15)
+}
+
+.hover-reveal-icons .hover-icons{
+  opacity:0;transform:translateX(8px);
+  transition:all .4s var(--ease)
+}
+.hover-reveal-icons:hover .hover-icons{
+  opacity:1;transform:translateX(0)
+}
+
+.hover-slide-btn{
+  position:relative;overflow:hidden;transition:color .4s var(--ease)
+}
+.hover-slide-btn::before{
+  content:'';position:absolute;inset:0;background:var(--text);
+  transform:translateX(-101%);transition:transform .5s var(--ease)
+}
+.hover-slide-btn:hover{color:var(--bg)}
+.hover-slide-btn:hover::before{transform:translateX(0)}
+
+.hover-pop{transition:transform .3s var(--ease)}
+.hover-pop:hover{transform:scale(1.1)}
+
+.hover-border-glow{
+  transition:border-color .4s var(--ease),box-shadow .4s var(--ease)
+}
+.hover-border-glow:hover{
+  border-color:var(--red);
+  box-shadow:0 0 20px var(--red-dim)
+}
+
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:99999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+.loader-logo{font-family:var(--display);font-size:clamp(3rem,10vw,6rem);font-weight:400;letter-spacing:.15em;text-transform:uppercase;display:flex;gap:.03em}
+.loader-sub{font-family:var(--display);font-size:clamp(1.5rem,4vw,2.5rem);font-weight:400;letter-spacing:.4em;color:var(--red);margin-top:-.5rem}
+.loader-bar-wrap{width:260px;height:2px;background:var(--text-3);overflow:hidden}
+.loader-bar{height:100%;background:var(--red);width:0%}
+.loader-pct{font-family:var(--mono);font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--text-2)}
+.loader-trust{display:flex;gap:2rem;margin-top:1rem;flex-wrap:wrap;justify-content:center}
+.loader-trust span{font-size:.55rem;letter-spacing:.2em;color:var(--text-2);display:flex;align-items:center;gap:.35rem}
+.loader-trust i{color:var(--green);font-size:.5rem}
+
+/* CURSOR */
+#cur{position:fixed;width:6px;height:6px;background:var(--red-l);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);mix-blend-mode:difference}
+#cur-f{position:fixed;width:44px;height:44px;border:1.5px solid var(--red-glow);border-radius:50%;pointer-events:none;z-index:99997;transform:translate(-50%,-50%)}
+
+/* SCROLL PROGRESS */
+#scroll-prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--red-d),var(--red),var(--red-l));z-index:9999;width:0%}
+
+/* MOBILE MENU */
+.mob-menu{position:fixed;inset:0;z-index:9998;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;transform:translateX(100%);transition:transform .6s cubic-bezier(.77,0,.175,1)}
+.mob-menu.open{transform:translateX(0)}
+.mob-menu a{font-family:var(--display);font-size:clamp(2.5rem,9vw,4rem);font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--text-2);transition:color .3s}
+.mob-menu a:hover{color:var(--text)}
+
+/* NAVBAR */
+#nav{position:fixed;top:0;left:0;right:0;z-index:10000;padding:1.5rem 2.5rem;display:flex;align-items:center;justify-content:space-between;transition:all .5s var(--ease)}
+#nav.stuck{padding:1rem 2.5rem;background:rgba(5,5,5,.95);backdrop-filter:blur(30px);border-bottom:1px solid var(--border)}
+@media(max-width:768px){#nav{padding:1.2rem 1.4rem}#nav.stuck{padding:.8rem 1.4rem}}
+.nav-logo{font-family:var(--display);font-size:1.8rem;font-weight:400;letter-spacing:.35em;text-transform:uppercase;transition:color .4s}
+.nav-logo em{font-style:normal;color:var(--red);transition:color .4s}
+.nav-logo:hover{color:var(--red)}.nav-logo:hover em{color:var(--text)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:.62rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--text-2);transition:color .4s}
+.nav-links a:hover{color:var(--text)}
+@media(max-width:900px){.nav-links{display:none}}
+.nav-actions{display:flex;align-items:center;gap:1rem}
+.nav-ic{color:var(--text-2);font-size:1.1rem;transition:all .4s;position:relative;padding:.4rem}
+.nav-ic:hover{color:var(--red);transform:translateY(-2px)}
+.cart-count{position:absolute;top:-4px;right:-4px;width:17px;height:17px;background:var(--red);color:#fff;font-size:.48rem;font-weight:700;border-radius:50%;display:none;align-items:center;justify-content:center;font-family:var(--mono)}
+.cart-count.on{display:flex}
+.ham{display:none;flex-direction:column;gap:5px;padding:6px;z-index:10001}
+@media(max-width:900px){.ham{display:flex}}
+.ham span{display:block;width:26px;height:2px;background:var(--text);transition:all .4s cubic-bezier(.77,0,.175,1);transform-origin:center}
+.ham.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.ham.active span:nth-child(2){opacity:0;transform:scaleX(0)}
+.ham.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* HERO */
+#hero{position:relative;height:100dvh;min-height:650px;overflow:hidden}
+.hero-swiper{width:100%;height:100%}
+.hero-swiper .swiper-slide{position:relative;overflow:hidden}
+.hero-slide-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.1);transition:transform 1.8s ease-out}
+.swiper-slide-active .hero-slide-img{transform:scale(1)}
+.hero-overlay{position:absolute;inset:0;z-index:2;background:linear-gradient(160deg,rgba(5,5,5,.92) 0%,rgba(5,5,5,.3) 40%,rgba(5,5,5,.5) 70%,rgba(230,57,70,.1) 100%)}
+.hero-body{position:absolute;z-index:3;top:50%;left:0;right:0;transform:translateY(-50%);padding:0 clamp(1.5rem,6vw,6rem);max-width:950px}
+.hero-tag{display:inline-flex;align-items:center;gap:.8rem;margin-bottom:1.5rem}
+.hero-tag::before{content:'';width:45px;height:2.5px;background:var(--red)}
+.hero-tag span{font-size:.6rem;letter-spacing:.45em;text-transform:uppercase;color:var(--red-l);font-weight:700}
+.hero-title{font-family:var(--display);font-size:clamp(3.5rem,12vw,9rem);font-weight:400;line-height:.85;letter-spacing:-.01em;margin-bottom:1.2rem;text-transform:uppercase}
+.hero-title .line{display:block;overflow:hidden}
+.hero-title em{font-style:normal;color:var(--red-l)}
+.hero-sub{font-size:clamp(.9rem,1.4vw,1.1rem);color:var(--text-2);font-weight:300;max-width:500px;margin-bottom:2rem;line-height:1.8}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-trust-strip{position:absolute;bottom:0;left:0;right:0;z-index:3;background:rgba(5,5,5,.85);backdrop-filter:blur(20px);border-top:1px solid var(--border);padding:1.2rem clamp(1.5rem,6vw,6rem);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.hero-trust-item{display:flex;align-items:center;gap:.6rem}
+.hero-trust-item i{color:var(--green);font-size:.8rem}
+.hero-trust-item span{font-size:.62rem;color:var(--text-2);letter-spacing:.1em;font-weight:500}
+.hero-trust-item strong{color:var(--text);font-weight:600}
+@media(max-width:768px){.hero-trust-strip{justify-content:center;gap:1.5rem}}
+.hero-pagination{position:absolute;bottom:5rem;right:clamp(1.5rem,6vw,6rem);z-index:3;display:flex;gap:.5rem}
+@media(max-width:768px){.hero-pagination{bottom:6rem;right:1.5rem}}
+.hero-pagination .swiper-pagination-bullet{width:10px;height:10px;background:rgba(255,255,255,.3);opacity:1;border-radius:50%;transition:all .4s}
+.hero-pagination .swiper-pagination-bullet-active{background:var(--red);width:30px;border-radius:5px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:.8rem;padding:.95rem 2rem;font-size:.62rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;position:relative;overflow:hidden;transition:all .4s}
+.btn-primary{background:var(--red);color:#fff;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.btn-primary::before{content:'';position:absolute;inset:0;background:#fff;transform:translateX(-101%);transition:transform .55s;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.btn-primary:hover{color:var(--bg)}.btn-primary:hover::before{transform:translateX(0)}
+.btn-primary span,.btn-primary i{position:relative;z-index:1}
+.btn-outline{border:1px solid rgba(243,243,243,.18);color:var(--text)}
+.btn-outline:hover{border-color:var(--red);color:var(--red);transform:translateY(-2px)}
+.btn-outline i{transition:transform .4s}
+.btn-outline:hover i{transform:translateX(4px)}
+.btn-gold{background:var(--gold);color:#000;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);font-weight:700}
+.btn-gold:hover{background:#fbbf24;transform:translateY(-2px)}
+
+/* MARQUEE */
+.marquee-band{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:.9rem 0;overflow:hidden;background:var(--bg-2)}
+.marquee-track{display:flex;width:max-content;animation:marqueeScroll 22s linear infinite}
+.marquee-item{display:inline-flex;align-items:center;gap:2rem;padding:0 2rem;white-space:nowrap}
+.marquee-text{font-family:var(--display);font-size:.85rem;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--text-2)}
+.marquee-divider{width:6px;height:6px;background:var(--red);transform:rotate(45deg)}
+@keyframes marqueeScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{padding:clamp(4rem,8vw,7rem) 0}
+.wrap{max-width:1300px;margin:0 auto;padding:0 clamp(1.5rem,5vw,3rem)}
+.section-tag{display:inline-flex;align-items:center;gap:.7rem;margin-bottom:.8rem}
+.section-tag::before{content:'';width:35px;height:2px;background:var(--red)}
+.section-tag span{font-size:.58rem;letter-spacing:.4em;text-transform:uppercase;color:var(--red-l);font-weight:700}
+.section-title{font-family:var(--display);font-size:clamp(2.5rem,5.5vw,4.5rem);font-weight:400;line-height:.92;letter-spacing:-.01em;text-transform:uppercase}
+.section-title em{font-style:normal;color:var(--text-2)}
+
+/* TRUST BADGES */
+#trust{background:var(--bg-2)}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3rem}
+@media(max-width:768px){.trust-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:460px){.trust-grid{grid-template-columns:1fr}}
+.trust-card{text-align:center;padding:2.5rem 1.5rem;border:1px solid var(--border-2);transition:all .4s;position:relative;overflow:hidden}
+.trust-card::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:0;height:2px;background:var(--red);transition:width .5s}
+.trust-card:hover::before{width:100%}
+.trust-card:hover{border-color:var(--border);transform:translateY(-4px)}
+.trust-icon{font-size:2.2rem;color:var(--red);margin-bottom:1rem;transition:transform .4s}
+.trust-card:hover .trust-icon{transform:scale(1.15)}
+.trust-card h3{font-family:var(--display);font-size:1.1rem;font-weight:400;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.4rem}
+.trust-card p{font-size:.68rem;color:var(--text-2);line-height:1.5}
+
+/* PROGRAMS */
+#programs{background:var(--bg)}
+.programs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3rem}
+@media(max-width:768px){.programs-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.programs-grid{grid-template-columns:1fr}}
+.program-card{position:relative;overflow:hidden;cursor:pointer;border:1px solid var(--border-2);aspect-ratio:3/4;transition:all .4s}
+.program-card:hover{border-color:var(--border);transform:translateY(-6px);box-shadow:0 20px 60px rgba(230,57,70,.1)}
+.program-card img{width:100%;height:100%;object-fit:cover;filter:brightness(.55) contrast(1.15);transition:all .9s}
+.program-card:hover img{transform:scale(1.1);filter:brightness(.7) contrast(1.15)}
+.program-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,5,5,.96) 0%,transparent 50%);display:flex;flex-direction:column;justify-content:flex-end;padding:2rem}
+.program-level{font-size:.5rem;letter-spacing:.35em;text-transform:uppercase;color:var(--red-l);margin-bottom:.4rem;font-weight:700}
+.program-name{font-family:var(--display);font-size:clamp(1.4rem,2.5vw,2rem);font-weight:400;line-height:1;text-transform:uppercase;margin-bottom:.4rem}
+.program-desc{font-size:.7rem;color:var(--text-2);line-height:1.6}
+
+/* MEMBERSHIP */
+#membership{background:var(--bg-2)}
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+@media(max-width:900px){.plans-grid{grid-template-columns:1fr;max-width:450px;margin-inline:auto}}
+.plan-card{background:var(--bg-card);border:1px solid var(--border-2);padding:2.5rem 2rem;text-align:center;transition:all .4s;position:relative;overflow:hidden}
+.plan-card:hover{transform:translateY(-8px);box-shadow:0 25px 50px rgba(0,0,0,.5)}
+.plan-card.popular{border-color:var(--red);background:var(--bg-3)}
+.plan-card.popular::before{content:'BEST VALUE';position:absolute;top:1.2rem;right:-2.2rem;background:var(--red);color:#fff;font-size:.45rem;font-weight:700;letter-spacing:.25em;padding:.3rem 2.5rem;transform:rotate(45deg)}
+.plan-badge{font-size:.5rem;letter-spacing:.35em;text-transform:uppercase;color:var(--red-l);margin-bottom:.6rem;font-weight:700}
+.plan-name{font-family:var(--display);font-size:1.7rem;font-weight:400;text-transform:uppercase;margin-bottom:.3rem;letter-spacing:.04em}
+.plan-desc{font-size:.7rem;color:var(--text-2);margin-bottom:1.5rem}
+.plan-price{font-family:var(--display);font-size:3.8rem;font-weight:400;line-height:1}
+.plan-price span{font-size:1rem;vertical-align:super}
+.plan-period{font-size:.6rem;color:var(--text-2);letter-spacing:.15em;text-transform:uppercase;margin-bottom:1.8rem}
+.plan-features{list-style:none;text-align:left;margin-bottom:2rem;display:flex;flex-direction:column;gap:.65rem}
+.plan-features li{font-size:.7rem;color:var(--text-2);display:flex;align-items:center;gap:.6rem}
+.plan-features li i{color:var(--red);font-size:.6rem}
+.plan-btn{width:100%;padding:.9rem;font-size:.6rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;border:1px solid var(--border-2);transition:all .4s}
+.plan-btn:hover{border-color:var(--red);color:var(--red)}
+.plan-card.popular .plan-btn{background:var(--red);border-color:var(--red);color:#fff}
+.plan-card.popular .plan-btn:hover{background:var(--red-d)}
+
+/* TRAINERS */
+#trainers{background:var(--bg)}
+.trainers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-top:3rem}
+@media(max-width:900px){.trainers-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:460px){.trainers-grid{grid-template-columns:1fr}}
+.trainer-card{position:relative;overflow:hidden;border:1px solid var(--border-2);aspect-ratio:3/4;cursor:pointer;transition:all .4s}
+.trainer-card:hover{border-color:var(--border);transform:translateY(-6px);box-shadow:0 20px 60px rgba(230,57,70,.1)}
+.trainer-card img{width:100%;height:100%;object-fit:cover;filter:brightness(.6) contrast(1.15);transition:all .7s}
+.trainer-card:hover img{transform:scale(1.07);filter:brightness(.75)}
+.trainer-info{position:absolute;bottom:0;left:0;right:0;padding:1.5rem;background:linear-gradient(to top,rgba(5,5,5,.95),transparent)}
+.trainer-spec{font-size:.48rem;letter-spacing:.3em;text-transform:uppercase;color:var(--red-l);margin-bottom:.25rem;font-weight:700}
+.trainer-name{font-family:var(--display);font-size:1.2rem;font-weight:400;text-transform:uppercase;letter-spacing:.04em}
+.trainer-socials{position:absolute;top:1rem;right:1rem;display:flex;flex-direction:column;gap:.45rem;opacity:0;transform:translateX(12px);transition:all .4s}
+.trainer-card:hover .trainer-socials{opacity:1;transform:translateX(0)}
+.trainer-soc{width:36px;height:36px;background:rgba(5,5,5,.85);border:1px solid var(--border-2);display:flex;align-items:center;justify-content:center;color:var(--text-2);font-size:.7rem;transition:all .4s}
+.trainer-soc:hover{border-color:var(--red);color:var(--red);background:rgba(230,57,70,.15)}
+
+/* GALLERY */
+#gallery{background:var(--bg-2)}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:3rem}
+@media(max-width:768px){.gallery-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:460px){.gallery-grid{grid-template-columns:1fr}}
+.gallery-item{position:relative;overflow:hidden;cursor:pointer;border:1px solid var(--border-2);aspect-ratio:1;transition:all .4s}
+.gallery-item:hover{border-color:var(--border);transform:translateY(-4px)}
+.gallery-item img{width:100%;height:100%;object-fit:cover;filter:brightness(.5) contrast(1.15);transition:all .7s}
+.gallery-item:hover img{filter:brightness(.75) contrast(1.15);transform:scale(1.06)}
+.gallery-caption{position:absolute;bottom:0;left:0;right:0;padding:1.25rem;background:linear-gradient(to top,rgba(5,5,5,.9),transparent)}
+.gallery-caption h4{font-family:var(--display);font-size:1rem;font-weight:400;text-transform:uppercase;letter-spacing:.04em}
+.gallery-caption p{font-size:.6rem;color:var(--red-l);letter-spacing:.15em;margin-top:.15rem}
+.gallery-zoom{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:50px;height:50px;border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.9rem;opacity:0;transition:all .4s}
+.gallery-item:hover .gallery-zoom{opacity:1}
+
+/* SUCCESS STORIES */
+#success{background:var(--bg)}
+.success-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem;margin-top:3rem}
+@media(max-width:768px){.success-grid{grid-template-columns:1fr}}
+.success-story{display:flex;gap:1.5rem;background:var(--bg-card);border:1px solid var(--border-2);padding:1.5rem;transition:all .4s}
+.success-story:hover{border-color:var(--border);transform:translateY(-4px)}
+.success-img{width:100px;height:100px;object-fit:cover;flex-shrink:0}
+.success-content{flex:1}
+.success-name{font-family:var(--display);font-size:1.1rem;font-weight:400;letter-spacing:.04em;text-transform:uppercase}
+.success-result{font-size:.65rem;color:var(--green);font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem}
+.success-quote{font-size:.72rem;color:var(--text-2);line-height:1.6;font-style:italic}
+.success-stats{display:flex;gap:1.5rem;margin-top:.8rem}
+.success-stat{text-align:center}
+.success-stat-num{font-family:var(--display);font-size:1.3rem;color:var(--red-l);line-height:1}
+.success-stat-lbl{font-size:.5rem;color:var(--text-2);letter-spacing:.1em;text-transform:uppercase}
+
+/* SHOP */
+#shop{background:var(--bg-2)}
+.shop-header{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:3rem}
+.shop-filter{display:flex;gap:.5rem;flex-wrap:wrap}
+.filter-chip{padding:.45rem 1rem;font-size:.6rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;border:1px solid var(--border-2);color:var(--text-2);cursor:pointer;transition:all .4s}
+.filter-chip.active,.filter-chip:hover{border-color:var(--red);color:var(--red);background:var(--red-dim)}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.25rem}
+@media(max-width:560px){.shop-grid{grid-template-columns:repeat(2,1fr);gap:.75rem}}
+.shop-card{background:var(--bg-card);border:1px solid var(--border-2);overflow:hidden;transition:all .4s}
+.shop-card:hover{border-color:var(--border);transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.shop-img-wrap{position:relative;aspect-ratio:1;overflow:hidden;background:var(--bg-3)}
+.shop-img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.shop-card:hover .shop-img{transform:scale(1.06)}
+.shop-badge{position:absolute;top:.7rem;left:.7rem;padding:.22rem .5rem;background:var(--red);color:#fff;font-size:.48rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+.shop-actions{position:absolute;top:.7rem;right:.7rem;display:flex;flex-direction:column;gap:.4rem;opacity:0;transform:translateX(8px);transition:all .4s}
+.shop-card:hover .shop-actions{opacity:1;transform:translateX(0)}
+.shop-act-btn{width:32px;height:32px;background:rgba(5,5,5,.85);border:1px solid var(--border-2);display:flex;align-items:center;justify-content:center;color:var(--text-2);font-size:.65rem;transition:all .4s}
+.shop-act-btn:hover{border-color:var(--red);color:var(--red)}
+.shop-info{padding:1.1rem}
+.shop-cat{font-size:.5rem;letter-spacing:.25em;text-transform:uppercase;color:var(--text-2);margin-bottom:.25rem}
+.shop-name{font-family:var(--display);font-size:1rem;font-weight:400;text-transform:uppercase;letter-spacing:.03em;margin-bottom:.35rem}
+.shop-stars{display:flex;align-items:center;gap:.3rem;margin-bottom:.5rem}
+.shop-stars .stars{display:flex;gap:1px;color:var(--red);font-size:.52rem}
+.shop-stars .rev{font-size:.52rem;color:var(--text-2)}
+.shop-price-row{display:flex;align-items:center;justify-content:space-between}
+.shop-price{font-family:var(--display);font-size:1.2rem;font-weight:400}
+.shop-old{font-size:.7rem;color:var(--text-2);text-decoration:line-through;margin-left:.3rem}
+.shop-cart-btn{width:30px;height:30px;border:1px solid var(--border-2);display:flex;align-items:center;justify-content:center;color:var(--text-2);font-size:.7rem;transition:all .4s}
+.shop-cart-btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+
+/* BMI */
+#bmi{background:var(--bg)}
+.bmi-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;max-width:950px;margin:3rem auto 0}
+@media(max-width:768px){.bmi-wrapper{grid-template-columns:1fr;gap:2.5rem}}
+.bmi-form{display:flex;flex-direction:column;gap:1.25rem}
+.bmi-gender{display:flex;gap:.6rem}
+.gender-btn{flex:1;padding:.75rem;border:1px solid var(--border-2);text-align:center;font-size:.65rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--text-2);cursor:pointer;transition:all .4s}
+.gender-btn.active{border-color:var(--red);color:var(--red);background:var(--red-dim)}
+.bmi-field{display:flex;flex-direction:column;gap:.35rem}
+.bmi-label{font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--text-2);font-weight:700}
+.bmi-input{padding:.85rem 1rem;background:var(--bg-3);border:1px solid var(--border-2);color:var(--text);font-size:.9rem;outline:none;transition:border-color .4s;font-family:var(--mono)}
+.bmi-input:focus{border-color:var(--red)}
+.bmi-submit{padding:.95rem;background:var(--red);color:#fff;font-size:.6rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;transition:all .4s;margin-top:.5rem}
+.bmi-submit:hover{background:var(--red-d);letter-spacing:.45em}
+.bmi-result{text-align:center;padding:3rem 2rem;border:1px solid var(--border-2);background:var(--bg-card)}
+.bmi-value{font-family:var(--display);font-size:5.5rem;font-weight:400;line-height:1;color:var(--red-l)}
+.bmi-unit{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--text-2);margin-bottom:.8rem}
+.bmi-category{font-family:var(--display);font-size:1.2rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase}
+.bmi-desc{font-size:.72rem;color:var(--text-2);margin-top:.5rem}
+.bmi-meter-wrap{margin-top:1.5rem;height:8px;border-radius:4px;position:relative}
+.bmi-meter-bg{height:100%;border-radius:4px;background:linear-gradient(to right,#22c55e 0%,#22c55e 25%,#eab308 25%,#eab308 50%,#ef4444 50%,#ef4444 75%,#dc2626 75%,#dc2626 100%)}
+.bmi-indicator{position:absolute;top:-5px;width:18px;height:18px;background:#fff;border:3px solid var(--red);border-radius:50%;transform:translateX(-50%);transition:left .6s}
+
+/* VIRTUAL TOUR */
+#virtual-tour{background:var(--bg-2)}
+.tour-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem}
+@media(max-width:768px){.tour-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.tour-grid{grid-template-columns:1fr}}
+.tour-card{position:relative;border:1px solid var(--border-2);overflow:hidden;aspect-ratio:16/10;cursor:pointer;transition:all .4s}
+.tour-card:hover{border-color:var(--red);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.tour-card img{width:100%;height:100%;object-fit:cover;filter:brightness(.45);transition:all .7s}
+.tour-card:hover img{filter:brightness(.7);transform:scale(1.05)}
+.tour-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60px;height:60px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:#fff;transition:all .4s;z-index:1}
+.tour-card:hover .tour-play{background:#fff;color:var(--red);transform:translate(-50%,-50%) scale(1.15);box-shadow:0 0 30px rgba(230,57,70,.5)}
+.tour-label{position:absolute;bottom:1rem;left:1rem;font-family:var(--display);font-size:1rem;font-weight:400;text-transform:uppercase;letter-spacing:.05em;z-index:1}
+
+/* REFER & EARN */
+#refer{background:var(--bg)}
+.refer-wrap{background:var(--bg-card);border:1px solid var(--border);padding:3rem;text-align:center;max-width:700px;margin:3rem auto 0;transition:all .4s}
+.refer-wrap:hover{border-color:var(--red);box-shadow:0 0 40px var(--red-dim)}
+.refer-code{display:inline-flex;align-items:center;gap:1rem;padding:1rem 2rem;background:var(--bg-3);border:2px dashed var(--gold);margin:1.5rem 0;font-family:var(--mono);font-size:1.2rem;letter-spacing:.2em;color:var(--gold);transition:all .4s}
+.refer-code:hover{border-color:var(--red-l);background:rgba(245,158,11,.05)}
+.refer-code button{color:var(--gold);font-size:1rem;transition:all .4s}
+.refer-code button:hover{color:var(--red-l);transform:scale(1.15)}
+.refer-benefits{display:flex;justify-content:center;gap:3rem;margin-top:1.5rem}
+@media(max-width:460px){.refer-benefits{flex-direction:column;gap:1rem}}
+.refer-benefit{text-align:center}
+.refer-benefit-icon{font-size:1.5rem;color:var(--gold);margin-bottom:.3rem}
+.refer-benefit p{font-size:.65rem;color:var(--text-2);line-height:1.4}
+
+/* CTA */
+#cta{background:linear-gradient(135deg,var(--bg-3) 0%,var(--bg) 50%,rgba(230,57,70,.05) 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.cta-content{display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;padding:2.5rem 0}
+@media(max-width:600px){.cta-content{text-align:center;justify-content:center}}
+.cta-text{font-family:var(--display);font-size:clamp(1.4rem,2.5vw,2rem);font-weight:400;text-transform:uppercase;letter-spacing:.05em}
+.cta-text em{font-style:normal;color:var(--red-l)}
+
+/* FAQ */
+#faq{background:var(--bg)}
+.faq-list{max-width:800px;margin:3rem auto 0}
+.faq-item{border-bottom:1px solid var(--border-2);transition:all .3s}
+.faq-item:hover{border-color:var(--border)}
+.faq-question{width:100%;padding:1.4rem 0;display:flex;align-items:center;justify-content:space-between;font-family:var(--display);font-size:1.1rem;font-weight:400;letter-spacing:.04em;text-transform:uppercase;text-align:left;transition:color .3s}
+.faq-question:hover{color:var(--red)}
+.faq-question i{font-size:.7rem;color:var(--red);transition:transform .4s}
+.faq-item.open .faq-question i{transform:rotate(45deg)}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .5s ease,padding .5s ease;font-size:.82rem;color:var(--text-2);line-height:1.8}
+.faq-item.open .faq-answer{max-height:300px;padding-bottom:1.4rem}
+
+/* CONTACT */
+#contact{background:var(--bg-2)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:3rem;align-items:center}
+@media(max-width:768px){.contact-grid{grid-template-columns:1fr;gap:2.5rem}}
+.contact-details{display:flex;flex-direction:column;gap:1.5rem}
+.contact-card{display:flex;align-items:flex-start;gap:1rem}
+.contact-icon{color:var(--red);font-size:1.2rem;margin-top:.2rem;width:24px;text-align:center}
+.contact-card h4{font-family:var(--display);font-size:.9rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.15rem}
+.contact-card p{font-size:.72rem;color:var(--text-2);line-height:1.7}
+.contact-map{border:1px solid var(--border-2);overflow:hidden;aspect-ratio:4/3}
+.contact-map iframe{width:100%;height:100%;border:none;filter:grayscale(1) invert(.92)}
+
+/* FOOTER */
+#footer{background:var(--bg-2);border-top:1px solid var(--border);padding-top:clamp(3rem,6vw,5rem)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid var(--border-2)}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr;gap:2rem}.footer-brand{grid-column:span 2}}
+@media(max-width:460px){.footer-grid{grid-template-columns:1fr}.footer-brand{grid-column:span 1}}
+.footer-logo{font-family:var(--display);font-size:1.8rem;font-weight:400;letter-spacing:.3em;text-transform:uppercase;display:block;margin-bottom:.8rem}
+.footer-logo em{font-style:normal;color:var(--red)}
+.footer-desc{color:var(--text-2);font-size:.72rem;line-height:1.8;margin-bottom:1.2rem}
+.footer-socials{display:flex;gap:.5rem}
+.footer-soc{width:34px;height:34px;border:1px solid var(--border-2);display:flex;align-items:center;justify-content:center;color:var(--text-2);font-size:.7rem;transition:all .4s}
+.footer-soc:hover{border-color:var(--red);color:var(--red);background:var(--red-dim);transform:translateY(-3px)}
+.footer-col h4{font-family:var(--display);font-size:.85rem;font-weight:400;letter-spacing:.12em;margin-bottom:1rem;text-transform:uppercase}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.footer-col ul a{font-size:.68rem;color:var(--text-2);transition:color .4s;display:flex;align-items:center;gap:.35rem}
+.footer-col ul a:hover{color:var(--red)}
+.footer-bottom{padding:1.5rem 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem}
+.footer-copy{font-size:.65rem;color:var(--text-2)}
+.footer-hours{font-size:.65rem;color:var(--text-2)}.footer-hours span{color:var(--red-l);font-weight:600}
+
+/* CART */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:20000;opacity:0;pointer-events:none;transition:opacity .4s;backdrop-filter:blur(6px)}
+.cart-overlay.open{opacity:1;pointer-events:all}
+.cart-panel{position:fixed;top:0;right:0;bottom:0;z-index:20001;width:min(420px,100vw);background:var(--bg-2);border-left:1px solid var(--border);transform:translateX(100%);transition:transform .55s;display:flex;flex-direction:column}
+.cart-panel.open{transform:translateX(0)}
+.cart-header{padding:1.5rem 1.75rem;border-bottom:1px solid var(--border-2);display:flex;align-items:center;justify-content:space-between}
+.cart-title{font-family:var(--display);font-size:1.3rem;font-weight:400;letter-spacing:.12em;text-transform:uppercase}
+.cart-close{width:36px;height:36px;border:1px solid var(--border-2);display:flex;align-items:center;justify-content:center;color:var(--text-2);font-size:.85rem;transition:all .4s}
+.cart-close:hover{border-color:var(--red);color:var(--red)}
+.cart-items{flex:1;overflow-y:auto;padding:1.25rem 1.75rem}
+.cart-empty{text-align:center;padding:3rem 0}
+.cart-empty i{font-size:2.8rem;color:var(--text-3);margin-bottom:1rem;display:block}
+.cart-empty p{color:var(--text-2);font-size:.8rem}
+.cart-item{display:flex;gap:.8rem;padding:1rem 0;border-bottom:1px solid var(--border-2)}
+.cart-item-img{width:70px;height:70px;object-fit:cover;flex-shrink:0;border:1px solid var(--border-2)}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-cat{font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;color:var(--text-2);margin-bottom:.1rem}
+.cart-item-name{font-family:var(--display);font-size:.85rem;margin-bottom:.2rem;letter-spacing:.03em}
+.cart-item-price{font-family:var(--display);font-size:.95rem;color:var(--red-l)}
+.cart-item-actions{display:flex;align-items:center;gap:.5rem;margin-top:.5rem}
+.qty-btn{width:24px;height:24px;border:1px solid var(--border-2);display:flex;align-items:center;justify-content:center;font-size:.6rem;color:var(--text-2);transition:all .4s}
+.qty-btn:hover{border-color:var(--red);color:var(--red)}
+.qty-val{font-size:.7rem;min-width:16px;text-align:center;font-family:var(--mono)}
+.cart-item-remove{margin-left:auto;color:var(--text-2);font-size:.7rem;transition:color .4s}
+.cart-item-remove:hover{color:var(--red)}
+.cart-footer{padding:1.5rem 1.75rem 2rem;border-top:1px solid var(--border-2)}
+.cart-total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.cart-total-row span{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--text-2)}
+.cart-total{font-family:var(--display);font-size:1.6rem;font-weight:400}
+.cart-checkout{width:100%;padding:1rem;background:var(--red);color:#fff;font-size:.6rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:.6rem;transition:all .4s}
+.cart-checkout:hover{background:var(--red-d);letter-spacing:.4em}
+
+/* TOAST */
+.toast-container{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);z-index:99999;display:flex;flex-direction:column;gap:.5rem;align-items:center}
+.toast{padding:.85rem 1.4rem;background:var(--bg-2);border:1px solid var(--border);border-left:3px solid var(--red);display:flex;align-items:center;gap:.6rem;font-size:.75rem;min-width:250px;max-width:90vw;animation:toastIn .4s}
+@keyframes toastIn{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.toast i{color:var(--red)}
+
+/* BACK TO TOP */
+#backTop{position:fixed;bottom:2rem;right:2rem;z-index:5000;width:46px;height:46px;border:1px solid var(--border);background:var(--bg-2);display:flex;align-items:center;justify-content:center;color:var(--text-2);font-size:.9rem;opacity:0;pointer-events:none;transition:all .4s}
+#backTop.visible{opacity:1;pointer-events:all}
+#backTop:hover{border-color:var(--red);color:var(--red);transform:translateY(-3px)}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo"><span>T</span><span>H</span><span>E</span></div>
+  <div class="loader-sub">GYM</div>
+  <div class="loader-bar-wrap"><div class="loader-bar" id="lbar"></div></div>
+  <div class="loader-pct" id="lpct">0%</div>
+  <div class="loader-trust">
+    <span><i class="fa-solid fa-shield-halved"></i> ISO 9001 Certified</span>
+    <span><i class="fa-solid fa-award"></i> 50+ Locations</span>
+    <span><i class="fa-solid fa-star"></i> 4.8 Google Rating</span>
+  </div>
+</div>
+
+<!-- CURSOR -->
+<div id="cur"></div><div id="cur-f"></div>
+
+<!-- SCROLL PROGRESS -->
+<div id="scroll-prog"></div>
+
+<!-- BACK TO TOP -->
+<button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fa-solid fa-chevron-up"></i></button>
+
+<!-- MOBILE MENU -->
+<nav class="mob-menu" id="mobMenu">
+  <a href="#programs" onclick="closeMob()">Programs</a>
+  <a href="#membership" onclick="closeMob()">Plans</a>
+  <a href="#trainers" onclick="closeMob()">Trainers</a>
+  <a href="#gallery" onclick="closeMob()">Gallery</a>
+  <a href="#shop" onclick="closeMob()">Shop</a>
+  <a href="#virtual-tour" onclick="closeMob()">Tour</a>
+  <a href="#refer" onclick="closeMob()">Refer & Earn</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+</nav>
+
+<!-- NAVBAR -->
+<header id="nav">
+  <a href="#" class="nav-logo hover-underline">THE <em>GYM</em></a>
+  <ul class="nav-links">
+    <li><a href="#programs" class="hover-underline">Programs</a></li>
+    <li><a href="#membership" class="hover-underline">Plans</a></li>
+    <li><a href="#trainers" class="hover-underline">Trainers</a></li>
+    <li><a href="#shop" class="hover-underline">Shop</a></li>
+    <li><a href="#virtual-tour" class="hover-underline">Tour</a></li>
+    <li><a href="#contact" class="hover-underline">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-ic hover-pop" onclick="openCart()"><i class="fa-solid fa-cart-shopping"></i><span class="cart-count" id="cartCount">0</span></button>
+    <button class="ham" id="ham" onclick="toggleMob()"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="swiper hero-swiper">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide"><img class="hero-slide-img" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1920&h=1080&fit=crop&q=85" alt="Premium Gym"></div>
+      <div class="swiper-slide"><img class="hero-slide-img" src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=1920&h=1080&fit=crop&q=85" alt="Strength Training"></div>
+      <div class="swiper-slide"><img class="hero-slide-img" src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1920&h=1080&fit=crop&q=85" alt="HIIT Training"></div>
+    </div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-body">
+    <div class="hero-tag"><span>India's Most Trusted ★ 4.8 Rating</span></div>
+    <h1 class="hero-title" data-splitting>
+      <span class="line">Forge Your</span>
+      <span class="line"><em>Legacy</em></span>
+    </h1>
+    <p class="hero-sub">World-class equipment. Certified Indian trainers. 50+ locations. Join 15,000+ transformed Indians.</p>
+    <div class="hero-btns">
+      <a href="#membership" class="btn btn-primary"><span>Start 3-Day Free Trial</span><i class="fa-solid fa-arrow-right"></i></a>
+      <a href="#virtual-tour" class="btn btn-outline"><span>Virtual Tour</span><i class="fa-solid fa-play"></i></a>
+    </div>
+  </div>
+  <div class="hero-trust-strip">
+    <div class="hero-trust-item"><i class="fa-solid fa-circle-check"></i><span><strong>ISO 9001</strong> Certified</span></div>
+    <div class="hero-trust-item"><i class="fa-solid fa-circle-check"></i><span><strong>50+</strong> Locations</span></div>
+    <div class="hero-trust-item"><i class="fa-solid fa-circle-check"></i><span><strong>15K+</strong> Members</span></div>
+    <div class="hero-trust-item"><i class="fa-solid fa-circle-check"></i><span><strong>4.8★</strong> Rating</span></div>
+    <div class="hero-trust-item"><i class="fa-solid fa-circle-check"></i><span><strong>3 Days</strong> Free Trial</span></div>
+  </div>
+  <div class="hero-pagination"></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-band">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="marquee-text">ISO Certified Equipment</span><div class="marquee-divider"></div></div>
+    <div class="marquee-item"><span class="marquee-text">Certified Indian Trainers</span><div class="marquee-divider"></div></div>
+    <div class="marquee-item"><span class="marquee-text">3-Day Free Trial</span><div class="marquee-divider"></div></div>
+    <div class="marquee-item"><span class="marquee-text">No Cost EMI</span><div class="marquee-divider"></div></div>
+    <div class="marquee-item"><span class="marquee-text">Free Diet Plan</span><div class="marquee-divider"></div></div>
+    <div class="marquee-item"><span class="marquee-text">24/7 Access</span><div class="marquee-divider"></div></div>
+    <div class="marquee-item"><span class="marquee-text">ISO Certified Equipment</span><div class="marquee-divider"></div></div>
+    <div class="marquee-item"><span class="marquee-text">Certified Indian Trainers</span><div class="marquee-divider"></div></div>
+    <div class="marquee-item"><span class="marquee-text">3-Day Free Trial</span><div class="marquee-divider"></div></div>
+    <div class="marquee-item"><span class="marquee-text">No Cost EMI</span><div class="marquee-divider"></div></div>
+    <div class="marquee-item"><span class="marquee-text">Free Diet Plan</span><div class="marquee-divider"></div></div>
+    <div class="marquee-item"><span class="marquee-text">24/7 Access</span><div class="marquee-divider"></div></div>
+  </div>
+</div>
+
+<!-- TRUST BADGES -->
+<section id="trust">
+  <div class="wrap">
+    <div style="text-align:center">
+      <div class="section-tag" style="justify-content:center"><span>Why Choose Us</span></div>
+      <h2 class="section-title">The <em>THE GYM</em> Difference</h2>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-card hover-lift" data-aos="fade-up">
+        <div class="trust-icon"><i class="fa-solid fa-certificate"></i></div>
+        <h3>ISO Certified</h3>
+        <p>All equipment is ISO 9001 certified for your safety and performance</p>
+      </div>
+      <div class="trust-card hover-lift" data-aos="fade-up" data-aos-delay="100">
+        <div class="trust-icon"><i class="fa-solid fa-user-graduate"></i></div>
+        <h3>Expert Trainers</h3>
+        <p>Every trainer is internationally certified with 5+ years experience</p>
+      </div>
+      <div class="trust-card hover-lift" data-aos="fade-up" data-aos-delay="200">
+        <div class="trust-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+        <h3>No Cost EMI</h3>
+        <p>Affordable memberships with easy EMI options starting at ₹1499/month</p>
+      </div>
+      <div class="trust-card hover-lift" data-aos="fade-up" data-aos-delay="300">
+        <div class="trust-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3>3-Day Free Trial</h3>
+        <p>Experience everything with zero commitment. Cancel anytime</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <div class="wrap">
+    <div class="section-tag"><span>Train Smart</span></div>
+    <h2 class="section-title">Our <em>Programs</em></h2>
+    <div class="programs-grid">
+      <div class="program-card hover-scale-img" data-aos="fade-up">
+        <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=600&h=800&fit=crop&q=80" alt="Strength" loading="lazy">
+        <div class="program-overlay">
+          <p class="program-level">All Levels</p><h3 class="program-name">Strength Training</h3>
+          <p class="program-desc">Build raw power with compound lifts & progressive overload</p>
+        </div>
+      </div>
+      <div class="program-card hover-scale-img" data-aos="fade-up" data-aos-delay="100">
+        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&h=800&fit=crop&q=80" alt="HIIT" loading="lazy">
+        <div class="program-overlay">
+          <p class="program-level">Intermediate+</p><h3 class="program-name">HIIT Cardio</h3>
+          <p class="program-desc">Torch fat & boost endurance with explosive intervals</p>
+        </div>
+      </div>
+      <div class="program-card hover-scale-img" data-aos="fade-up" data-aos-delay="200">
+        <img src="https://images.unsplash.com/photo-1545389336-cf090694435e?w=600&h=800&fit=crop&q=80" alt="Yoga" loading="lazy">
+        <div class="program-overlay">
+          <p class="program-level">All Levels</p><h3 class="program-name">Yoga & Recovery</h3>
+          <p class="program-desc">Restore balance with guided flexibility & mobility</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section id="membership">
+  <div class="wrap">
+    <div style="text-align:center">
+      <div class="section-tag" style="justify-content:center"><span>Pricing</span></div>
+      <h2 class="section-title">Choose Your <em>Plan</em></h2>
+    </div>
+    <div class="plans-grid">
+      <div class="plan-card hover-glow" data-aos="fade-up">
+        <p class="plan-badge">Starter</p><h3 class="plan-name">Essential</h3>
+        <p class="plan-desc">Perfect for beginners</p>
+        <div class="plan-price"><span>₹</span>1,499</div>
+        <p class="plan-period">/ month</p>
+        <ul class="plan-features">
+          <li><i class="fa-solid fa-check"></i> Gym access (6AM-10PM)</li>
+          <li><i class="fa-solid fa-check"></i> Locker + shower</li>
+          <li><i class="fa-solid fa-check"></i> 1 group class/week</li>
+          <li><i class="fa-solid fa-check"></i> Free WiFi</li>
+          <li style="opacity:.3"><i class="fa-solid fa-xmark"></i> Personal training</li>
+        </ul>
+        <button class="plan-btn hover-slide-btn" onclick="showToast('Essential plan selected!','fa-crown')">Get Started</button>
+      </div>
+      <div class="plan-card popular hover-glow" data-aos="fade-up" data-aos-delay="150">
+        <p class="plan-badge">Most Popular</p><h3 class="plan-name">Warrior</h3>
+        <p class="plan-desc">For serious athletes</p>
+        <div class="plan-price"><span>₹</span>2,999</div>
+        <p class="plan-period">/ month</p>
+        <ul class="plan-features">
+          <li><i class="fa-solid fa-check"></i> 24/7 unlimited access</li>
+          <li><i class="fa-solid fa-check"></i> Premium locker + towel</li>
+          <li><i class="fa-solid fa-check"></i> Unlimited classes</li>
+          <li><i class="fa-solid fa-check"></i> 2 PT sessions/month</li>
+          <li><i class="fa-solid fa-check"></i> Nutrition consultation</li>
+        </ul>
+        <button class="plan-btn" onclick="showToast('Warrior plan selected!','fa-crown')">Join Now</button>
+      </div>
+      <div class="plan-card hover-glow" data-aos="fade-up" data-aos-delay="300">
+        <p class="plan-badge">Elite</p><h3 class="plan-name">Legend</h3>
+        <p class="plan-desc">VIP treatment</p>
+        <div class="plan-price"><span>₹</span>5,999</div>
+        <p class="plan-period">/ month</p>
+        <ul class="plan-features">
+          <li><i class="fa-solid fa-check"></i> 24/7 VIP access</li>
+          <li><i class="fa-solid fa-check"></i> Private locker suite</li>
+          <li><i class="fa-solid fa-check"></i> Unlimited everything</li>
+          <li><i class="fa-solid fa-check"></i> 8 PT sessions/month</li>
+          <li><i class="fa-solid fa-check"></i> Custom meal plans</li>
+        </ul>
+        <button class="plan-btn hover-slide-btn" onclick="showToast('Legend plan selected!','fa-crown')">Go Legend</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINERS -->
+<section id="trainers">
+  <div class="wrap">
+    <div class="section-tag"><span>Our Team</span></div>
+    <h2 class="section-title">Meet The <em>Coaches</em></h2>
+    <div class="trainers-grid">
+      <div class="trainer-card hover-reveal-icons" data-aos="fade-up">
+        <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500&h=667&fit=crop&q=80" alt="Marcus" loading="lazy">
+        <div class="trainer-info"><p class="trainer-spec">Strength & Powerlifting</p><h3 class="trainer-name">Marcus Stone</h3></div>
+        <div class="trainer-socials hover-icons">
+          <a href="#" class="trainer-soc"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="trainer-soc"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="trainer-card hover-reveal-icons" data-aos="fade-up" data-aos-delay="100">
+        <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=500&h=667&fit=crop&q=80" alt="Elena" loading="lazy">
+        <div class="trainer-info"><p class="trainer-spec">HIIT & Cardio</p><h3 class="trainer-name">Elena Cruz</h3></div>
+        <div class="trainer-socials hover-icons">
+          <a href="#" class="trainer-soc"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="trainer-soc"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="trainer-card hover-reveal-icons" data-aos="fade-up" data-aos-delay="200">
+        <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=500&h=667&fit=crop&q=80" alt="Raj" loading="lazy">
+        <div class="trainer-info"><p class="trainer-spec">Bodybuilding & Nutrition</p><h3 class="trainer-name">Raj Kapoor</h3></div>
+        <div class="trainer-socials hover-icons">
+          <a href="#" class="trainer-soc"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="trainer-card hover-reveal-icons" data-aos="fade-up" data-aos-delay="300">
+        <img src="https://images.unsplash.com/photo-1548690312-e3b507d8c110?w=500&h=667&fit=crop&q=80" alt="Sarah" loading="lazy">
+        <div class="trainer-info"><p class="trainer-spec">Yoga & Flexibility</p><h3 class="trainer-name">Sarah Chen</h3></div>
+        <div class="trainer-socials hover-icons">
+          <a href="#" class="trainer-soc"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="section-tag"><span>Results</span></div>
+    <h2 class="section-title">Transformation <em>Gallery</em></h2>
+    <div class="gallery-grid" id="lightgallery">
+      <a class="gallery-item" href="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=1200&h=1200&fit=crop&q=90" data-lg-size="1200-1200">
+        <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=400&h=400&fit=crop&q=80" alt="Strength" loading="lazy">
+        <div class="gallery-caption"><h4>Powerlifting PR</h4><p>200kg Deadlift</p></div>
+        <div class="gallery-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+      </a>
+      <a class="gallery-item" href="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1200&h=1200&fit=crop&q=90" data-lg-size="1200-1200">
+        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&h=400&fit=crop&q=80" alt="HIIT" loading="lazy">
+        <div class="gallery-caption"><h4>HIIT Champion</h4><p>6 Month Progress</p></div>
+        <div class="gallery-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+      </a>
+      <a class="gallery-item" href="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&h=1200&fit=crop&q=90" data-lg-size="1200-1200">
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&h=400&fit=crop&q=80" alt="Training" loading="lazy">
+        <div class="gallery-caption"><h4>Warrior Mentality</h4><p>Daily Grind</p></div>
+        <div class="gallery-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+      </a>
+      <a class="gallery-item" href="https://images.unsplash.com/photo-1545389336-cf090694435e?w=1200&h=1200&fit=crop&q=90" data-lg-size="1200-1200">
+        <img src="https://images.unsplash.com/photo-1545389336-cf090694435e?w=400&h=400&fit=crop&q=80" alt="Yoga" loading="lazy">
+        <div class="gallery-caption"><h4>Mind-Body Balance</h4><p>Yoga Mastery</p></div>
+        <div class="gallery-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+      </a>
+      <a class="gallery-item" href="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=1200&h=1200&fit=crop&q=90" data-lg-size="1200-1200">
+        <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=400&h=400&fit=crop&q=80" alt="Equipment" loading="lazy">
+        <div class="gallery-caption"><h4>Pro Equipment</h4><p>Cable Station</p></div>
+        <div class="gallery-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+      </a>
+      <a class="gallery-item" href="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=1200&h=1200&fit=crop&q=90" data-lg-size="1200-1200">
+        <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=400&h=400&fit=crop&q=80" alt="Weights" loading="lazy">
+        <div class="gallery-caption"><h4>Iron Paradise</h4><p>Weight Room</p></div>
+        <div class="gallery-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SUCCESS STORIES -->
+<section id="success">
+  <div class="wrap">
+    <div class="section-tag"><span>Testimonials</span></div>
+    <h2 class="section-title">Success <em>Stories</em></h2>
+    <div class="success-grid">
+      <div class="success-story hover-lift" data-aos="fade-up">
+        <img class="success-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&q=80" alt="Arjun">
+        <div class="success-content">
+          <h3 class="success-name">Arjun Mehta</h3>
+          <p class="success-result">Lost 22kg in 6 months</p>
+          <p class="success-quote">"THE GYM changed my life. Trainers pushed me beyond what I thought was possible."</p>
+          <div class="success-stats">
+            <div class="success-stat"><div class="success-stat-num">22kg</div><div class="success-stat-lbl">Lost</div></div>
+            <div class="success-stat"><div class="success-stat-num">6</div><div class="success-stat-lbl">Months</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="success-story hover-lift" data-aos="fade-up" data-aos-delay="150">
+        <img class="success-img" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&q=80" alt="Priya">
+        <div class="success-content">
+          <h3 class="success-name">Priya Sharma</h3>
+          <p class="success-result">Gained 8kg lean muscle</p>
+          <p class="success-quote">"From skinny to strong. The Warrior plan gave me everything I needed."</p>
+          <div class="success-stats">
+            <div class="success-stat"><div class="success-stat-num">8kg</div><div class="success-stat-lbl">Gained</div></div>
+            <div class="success-stat"><div class="success-stat-num">4</div><div class="success-stat-lbl">Months</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section id="shop">
+  <div class="wrap">
+    <div class="shop-header">
+      <div>
+        <div class="section-tag"><span>Fuel Up</span></div>
+        <h2 class="section-title">Premium <em>Supplements</em></h2>
+      </div>
+      <div class="shop-filter">
+        <button class="filter-chip active" onclick="filterShop('all',this)">All</button>
+        <button class="filter-chip" onclick="filterShop('Protein',this)">Protein</button>
+        <button class="filter-chip" onclick="filterShop('Performance',this)">Performance</button>
+        <button class="filter-chip" onclick="filterShop('Recovery',this)">Recovery</button>
+      </div>
+    </div>
+    <div class="shop-grid" id="shopGrid"></div>
+  </div>
+</section>
+
+<!-- BMI CALCULATOR -->
+<section id="bmi">
+  <div class="wrap">
+    <div style="text-align:center">
+      <div class="section-tag" style="justify-content:center"><span>Know Your Stats</span></div>
+      <h2 class="section-title">BMI <em>Calculator</em></h2>
+    </div>
+    <div class="bmi-wrapper">
+      <div class="bmi-form" data-aos="fade-right">
+        <div class="bmi-gender">
+          <button class="gender-btn active" onclick="setGender('male',this)">Male</button>
+          <button class="gender-btn" onclick="setGender('female',this)">Female</button>
+        </div>
+        <div class="bmi-field"><label class="bmi-label">Age</label><input class="bmi-input" type="number" id="bmiAge" placeholder="25"></div>
+        <div class="bmi-field"><label class="bmi-label">Height (cm)</label><input class="bmi-input" type="number" id="bmiHeight" placeholder="175"></div>
+        <div class="bmi-field"><label class="bmi-label">Weight (kg)</label><input class="bmi-input" type="number" id="bmiWeight" placeholder="75"></div>
+        <button class="bmi-submit hover-slide-btn" onclick="calculateBMI()">Calculate BMI</button>
+      </div>
+      <div class="bmi-result" data-aos="fade-left">
+        <div class="bmi-unit">Your BMI</div>
+        <div class="bmi-value" id="bmiValue">--</div>
+        <div class="bmi-category" id="bmiCategory">Enter stats</div>
+        <p class="bmi-desc" id="bmiDesc">Healthy: 18.5 - 24.9</p>
+        <div class="bmi-meter-wrap"><div class="bmi-meter-bg"></div><div class="bmi-indicator" id="bmiIndicator" style="left:50%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIRTUAL TOUR -->
+<section id="virtual-tour">
+  <div class="wrap">
+    <div style="text-align:center">
+      <div class="section-tag" style="justify-content:center"><span>Explore</span></div>
+      <h2 class="section-title">Virtual <em>Tour</em></h2>
+    </div>
+    <div class="tour-grid">
+      <div class="tour-card" data-aos="fade-up">
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&h=500&fit=crop&q=80" alt="Main Floor" loading="lazy">
+        <div class="tour-play"><i class="fa-solid fa-play"></i></div>
+        <div class="tour-label">Main Training Floor</div>
+      </div>
+      <div class="tour-card" data-aos="fade-up" data-aos-delay="100">
+        <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=800&h=500&fit=crop&q=80" alt="Cardio Zone" loading="lazy">
+        <div class="tour-play"><i class="fa-solid fa-play"></i></div>
+        <div class="tour-label">Cardio Zone</div>
+      </div>
+      <div class="tour-card" data-aos="fade-up" data-aos-delay="200">
+        <img src="https://images.unsplash.com/photo-1545389336-cf090694435e?w=800&h=500&fit=crop&q=80" alt="Yoga Studio" loading="lazy">
+        <div class="tour-play"><i class="fa-solid fa-play"></i></div>
+        <div class="tour-label">Yoga Studio</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFER & EARN -->
+<section id="refer">
+  <div class="wrap">
+    <div style="text-align:center">
+      <div class="section-tag" style="justify-content:center"><span>Earn Rewards</span></div>
+      <h2 class="section-title">Refer & <em>Earn</em></h2>
+    </div>
+    <div class="refer-wrap hover-border-glow" data-aos="fade-up">
+      <p style="color:var(--text-2);font-size:.85rem">Share your unique code. When your friend joins, you both get <strong style="color:var(--gold)">1 month FREE</strong>!</p>
+      <div class="refer-code">
+        <span>GYM50-REFER</span>
+        <button onclick="copyReferCode()"><i class="fa-regular fa-copy"></i></button>
+      </div>
+      <div class="refer-benefits">
+        <div class="refer-benefit"><div class="refer-benefit-icon"><i class="fa-solid fa-gift"></i></div><p>You Get<br><strong>1 Month Free</strong></p></div>
+        <div class="refer-benefit"><div class="refer-benefit-icon"><i class="fa-solid fa-user-plus"></i></div><p>Friend Gets<br><strong>₹500 Off</strong></p></div>
+        <div class="refer-benefit"><div class="refer-benefit-icon"><i class="fa-solid fa-infinity"></i></div><p>Unlimited<br><strong>Referrals</strong></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div style="text-align:center">
+      <div class="section-tag" style="justify-content:center"><span>Help Center</span></div>
+      <h2 class="section-title">Frequently <em>Asked</em></h2>
+    </div>
+    <div class="faq-list" data-aos="fade-up">
+      <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">Is there a free trial? <i class="fa-solid fa-plus"></i></button><div class="faq-answer">Yes! We offer a 3-day free trial with no commitment and no payment required. Experience all facilities, classes, and equipment before deciding.</div></div>
+      <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">What are the membership fees? <i class="fa-solid fa-plus"></i></button><div class="faq-answer">Memberships start at ₹1,499/month for Essential, ₹2,999/month for Warrior, and ₹5,999/month for Legend. All plans include different levels of access and perks.</div></div>
+      <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">Are trainers certified? <i class="fa-solid fa-plus"></i></button><div class="faq-answer">Absolutely. Every trainer at THE GYM holds international certifications with 5+ years of experience. We only hire the best in India.</div></div>
+      <div class="faq-item"><button class="faq-question" onclick="toggleFaq(this)">Can I freeze my membership? <i class="fa-solid fa-plus"></i></button><div class="faq-answer">Yes, you can freeze your membership for up to 30 days per year at no extra cost. Perfect for vacations or recovery periods.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="wrap">
+    <div class="cta-content" data-aos="fade-up">
+      <p class="cta-text">Try <em>THE GYM</em> free for <em>3 Days</em></p>
+      <a href="#membership" class="btn btn-gold"><span>Claim Free Pass</span><i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="section-tag"><span>Find Us</span></div>
+    <h2 class="section-title">Get In <em>Touch</em></h2>
+    <div class="contact-grid">
+      <div class="contact-details" data-aos="fade-right">
+        <div class="contact-card"><i class="fa-solid fa-location-dot contact-icon"></i><div><h4>Address</h4><p>123 Fitness Avenue, Bandra West<br>Mumbai, Maharashtra 400050</p></div></div>
+        <div class="contact-card"><i class="fa-solid fa-clock contact-icon"></i><div><h4>Hours</h4><p>24/7 for Members<br>Staffed: 5AM - 11PM Daily</p></div></div>
+        <div class="contact-card"><i class="fa-solid fa-phone contact-icon"></i><div><h4>Phone</h4><p>+91 98765 43210</p></div></div>
+        <div class="contact-card"><i class="fa-solid fa-envelope contact-icon"></i><div><h4>Email</h4><p>train@thegym.fit</p></div></div>
+      </div>
+      <div class="contact-map" data-aos="fade-left">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.092456456!2d72.8226!3d19.0596!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c9a9a9a9a9a9%3A0x3be7c9a9a9a9a9a9!2sBandra%20West!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="footer-logo">THE <em>GYM</em></span>
+        <p class="footer-desc">India's #1 premium fitness chain. ISO certified, 50+ locations, 15,000+ transformed members.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-soc"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="footer-soc"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="footer-soc"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="footer-soc"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Programs</h4><ul><li><a href="#">Strength</a></li><li><a href="#">HIIT</a></li><li><a href="#">Yoga</a></li><li><a href="#">Powerlifting</a></li></ul></div>
+      <div class="footer-col"><h4>Support</h4><ul><li><a href="#membership">Membership</a></li><li><a href="#faq">FAQ</a></li><li><a href="#refer">Refer & Earn</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a href="tel:+919876543210"><i class="fa-solid fa-phone"></i> +91 98765 43210</a></li><li><a href="mailto:train@thegym.fit"><i class="fa-regular fa-envelope"></i> train@thegym.fit</a></li><li><a href="#"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 THE GYM. All rights reserved.</p>
+      <p class="footer-hours">Open <span>24/7</span> — Never Closed</p>
+    </div>
+  </div>
+</footer>
+
+<!-- CART -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header"><h2 class="cart-title">Your Cart</h2><button class="cart-close" onclick="closeCart()"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="cart-items" id="cartItems"><div class="cart-empty" id="cartEmpty"><i class="fa-solid fa-dumbbell"></i><p>Your cart is empty.<br>Fuel up with supplements!</p></div></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total-row"><span>Total</span><span class="cart-total" id="cartTotal">₹0</span></div>
+    <button class="cart-checkout" onclick="checkout()"><span>Proceed To Checkout</span><i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- SCRIPTS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/lightgallery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/plugins/zoom/lg-zoom.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/plugins/thumbnail/lg-thumbnail.min.js"></script>
+
+<script>
+/* =========== DATA =========== */
+const SUPPLEMENTS = [
+  {id:1,name:'Whey Isolate Pro',cat:'Protein',price:2499,old:3299,badge:'Bestseller',r:5,rv:342,img:'https://images.unsplash.com/photo-1593095948071-474c5cc2e3c8?w=500&h=500&fit=crop&q=80'},
+  {id:2,name:'Pre-Workout Fuel',cat:'Performance',price:1899,old:2499,badge:'New',r:4.5,rv:187,img:'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=500&h=500&fit=crop&q=80'},
+  {id:3,name:'Creatine Monohydrate',cat:'Performance',price:999,old:1499,badge:'Sale',r:5,rv:521,img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&h=500&fit=crop&q=80'},
+  {id:4,name:'BCAA Recovery',cat:'Recovery',price:1699,old:2199,badge:'',r:4.5,rv:98,img:'https://images.unsplash.com/photo-1544966503-7cc5ac882d6c?w=500&h=500&fit=crop&q=80'},
+  {id:5,name:'Mass Gainer Pro',cat:'Protein',price:2999,old:3999,badge:'Premium',r:4,rv:156,img:'https://images.unsplash.com/photo-1617019114583-affb34d1b3cd?w=500&h=500&fit=crop&q=80'},
+  {id:6,name:'Omega-3 Fish Oil',cat:'Recovery',price:1299,old:1799,badge:'',r:4.5,rv:203,img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&h=500&fit=crop&q=80'},
+  {id:7,name:'Casein Protein',cat:'Protein',price:2199,old:2899,badge:'Sale',r:4,rv:89,img:'https://images.unsplash.com/photo-1593095948071-474c5cc2e3c8?w=500&h=500&fit=crop&q=80'},
+  {id:8,name:'Glutamine Powder',cat:'Recovery',price:1499,old:1999,badge:'New',r:4.5,rv:67,img:'https://images.unsplash.com/photo-1544966503-7cc5ac882d6c?w=500&h=500&fit=crop&q=80'},
+];
+let cart=[],gender='male',currentFilter='all';
+
+function inr(n){return'₹'+n.toLocaleString('en-IN')}
+function stars(r){let h='';for(let i=1;i<=5;i++){if(r>=i)h+='<i class="fa-solid fa-star"></i>';else if(r>=i-.5)h+='<i class="fa-solid fa-star-half-stroke"></i>';else h+='<i class="fa-regular fa-star"></i>'}return h}
+
+/* =========== TOAST =========== */
+function showToast(msg,icon='fa-circle-check'){
+  const c=document.getElementById('toastContainer');
+  const t=document.createElement('div');t.className='toast';
+  t.innerHTML=`<i class="fa-solid ${icon}"></i><span class="toast-msg">${msg}</span>`;
+  c.appendChild(t);setTimeout(()=>{t.style.opacity='0';t.style.transition='opacity .3s';setTimeout(()=>t.remove(),300)},3000);
+}
+
+/* =========== LOADER =========== */
+let lp=0;const lbar=document.getElementById('lbar');
+const ltick=setInterval(()=>{
+  lp+=Math.random()*18;
+  if(lp>=100){lp=100;clearInterval(ltick)}
+  lbar.style.width=lp+'%';
+  document.getElementById('lpct').textContent=Math.floor(lp)+'%';
+  if(lp===100)setTimeout(()=>{gsap.to('#loader',{yPercent:-100,duration:1,ease:'power4.inOut',onComplete:()=>{document.getElementById('loader').style.display='none';heroIn()}})},400);
+},120);
+
+/* =========== LENIS + GSAP =========== */
+let lenis;try{lenis=new Lenis({lerp:.08,smoothWheel:!0});lenis.on('scroll',ScrollTrigger.update);lenis.on('scroll',({progress})=>{document.getElementById('scroll-prog').style.width=(progress*100)+'%'});gsap.ticker.add(t=>lenis.raf(t*1000));}catch(e){}
+gsap.registerPlugin(ScrollTrigger);
+function heroIn(){
+  const tl=gsap.timeline();
+  tl.to('.hero-tag',{opacity:1,y:0,duration:.8,ease:'power3.out'})
+    .to('.hero-title',{opacity:1,duration:.3},'<.2')
+    .to('.hero-sub',{opacity:1,y:0,duration:.8,ease:'power3.out'},'<.3')
+    .to('.hero-btns',{opacity:1,y:0,duration:.8,ease:'power3.out'},'<.3');
+}
+window.addEventListener('scroll',()=>{
+  const s=window.scrollY;
+  document.getElementById('nav').classList.toggle('stuck',s>60);
+  document.getElementById('backTop').classList.toggle('visible',s>500);
+});
+
+/* =========== HERO SWIPER =========== */
+const heroSwiper=new Swiper('.hero-swiper',{
+  slidesPerView:1,loop:!0,effect:'fade',fadeEffect:{crossFade:!0},
+  autoplay:{delay:5000,disableOnInteraction:!1},
+  pagination:{el:'.hero-pagination',clickable:!0}
+});
+
+/* =========== SPLITTING =========== */
+Splitting();
+
+/* =========== CURSOR =========== */
+const cur=document.getElementById('cur'),curf=document.getElementById('cur-f');
+let mx=0,my=0,fx=0,fy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;gsap.to(cur,{x:mx,y:my,duration:.06})});
+(function t(){fx+=(mx-fx)*.1;fy+=(my-fy)*.1;gsap.set(curf,{x:fx,y:fy});requestAnimationFrame(t)})();
+document.addEventListener('mouseover',e=>{if(e.target.closest('a,button,.program-card,.trainer-card,.shop-card,.gallery-item,.plan-card,.tour-card')){gsap.to(cur,{scale:3,duration:.3});gsap.to(curf,{scale:1.8,borderColor:'var(--red)',duration:.3})}});
+document.addEventListener('mouseout',e=>{if(e.target.closest('a,button,.program-card,.trainer-card,.shop-card,.gallery-item,.plan-card,.tour-card')){gsap.to(cur,{scale:1,duration:.3});gsap.to(curf,{scale:1,borderColor:'var(--red-glow)',duration:.3})}});
+
+/* =========== MOBILE MENU =========== */
+function toggleMob(){const m=document.getElementById('mobMenu'),h=document.getElementById('ham');m.classList.toggle('open');h.classList.toggle('active');document.body.style.overflow=m.classList.contains('open')?'hidden':''}
+function closeMob(){document.getElementById('mobMenu').classList.remove('open');document.getElementById('ham').classList.remove('active');document.body.style.overflow=''}
+
+/* =========== SHOP =========== */
+function renderShop(data=SUPPLEMENTS){
+  document.getElementById('shopGrid').innerHTML=data.map(s=>`
+    <div class="shop-card" data-aos="fade-up">
+      <div class="shop-img-wrap">
+        ${s.badge?`<span class="shop-badge">${s.badge}</span>`:''}
+        <img class="shop-img" src="${s.img}" alt="${s.name}" loading="lazy">
+        <div class="shop-actions">
+          <button class="shop-act-btn" onclick="event.stopPropagation();addToCart(${s.id})"><i class="fa-solid fa-cart-shopping"></i></button>
+          <button class="shop-act-btn" onclick="event.stopPropagation();showToast('${s.name}','fa-eye')"><i class="fa-solid fa-eye"></i></button>
+        </div>
+      </div>
+      <div class="shop-info">
+        <p class="shop-cat">${s.cat}</p><h3 class="shop-name">${s.name}</h3>
+        <div class="shop-stars"><div class="stars">${stars(s.r)}</div><span class="rev">(${s.rv})</span></div>
+        <div class="shop-price-row">
+          <div><span class="shop-price">${inr(s.price)}</span>${s.old?`<span class="shop-old">${inr(s.old)}</span>`:''}</div>
+          <button class="shop-cart-btn" onclick="addToCart(${s.id})"><i class="fa-solid fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  AOS.refresh();
+}
+renderShop();
+
+function filterShop(filter,el){
+  currentFilter=filter;
+  document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  let d=[...SUPPLEMENTS];
+  if(filter!=='all')d=d.filter(s=>s.cat===filter);
+  renderShop(d);
+}
+
+/* =========== CART =========== */
+function addToCart(id,qty=1){
+  const ex=cart.find(c=>c.id===id);
+  if(ex){ex.qty+=qty;showToast('Quantity updated')}
+  else{const s=SUPPLEMENTS.find(x=>x.id===id);if(s){cart.push({...s,qty});showToast(`Added ${s.name}`)}}
+  updateCart();
+}
+function removeFromCart(id){cart=cart.filter(c=>c.id!==id);updateCart()}
+function qtyChange(id,d){const item=cart.find(c=>c.id===id);if(!item)return;item.qty+=d;if(item.qty<=0){removeFromCart(id);return}updateCart()}
+function updateCart(){
+  const count=document.getElementById('cartCount'),total=cart.reduce((s,c)=>s+c.qty,0);
+  count.textContent=total;count.classList.toggle('on',total>0);
+  const items=document.getElementById('cartItems'),empty=document.getElementById('cartEmpty'),footer=document.getElementById('cartFooter');
+  if(cart.length===0){
+    empty.style.display='block';footer.style.display='none';items.querySelectorAll('.cart-item').forEach(e=>e.remove());
+  }else{
+    empty.style.display='none';footer.style.display='block';
+    items.innerHTML=cart.map(c=>`
+      <div class="cart-item">
+        <img class="cart-item-img" src="${c.img}" alt="${c.name}">
+        <div class="cart-item-info"><p class="cart-item-cat">${c.cat}</p><h4 class="cart-item-name">${c.name}</h4><span class="cart-item-price">${inr(c.price)}</span>
+          <div class="cart-item-actions">
+            <button class="qty-btn" onclick="qtyChange(${c.id},-1)">−</button><span class="qty-val">${c.qty}</span><button class="qty-btn" onclick="qtyChange(${c.id},1)">+</button>
+            <button class="cart-item-remove" onclick="removeFromCart(${c.id})"><i class="fa-solid fa-trash-can"></i></button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+    if(empty.parentNode)items.appendChild(empty);
+    document.getElementById('cartTotal').textContent=inr(cart.reduce((s,c)=>s+(c.price*c.qty),0));
+  }
+}
+function openCart(){document.getElementById('cartOverlay').classList.add('open');document.getElementById('cartPanel').classList.add('open');document.body.style.overflow='hidden';updateCart()}
+function closeCart(){document.getElementById('cartOverlay').classList.remove('open');document.getElementById('cartPanel').classList.remove('open');document.body.style.overflow=''}
+function checkout(){if(cart.length===0){showToast('Cart is empty!','fa-exclamation-triangle');return}const total=cart.reduce((s,c)=>s+(c.price*c.qty),0);showToast(`Order placed! Total: ${inr(total)}`);cart=[];updateCart();closeCart()}
+
+/* =========== BMI =========== */
+function setGender(g,el){gender=g;document.querySelectorAll('.gender-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active')}
+function calculateBMI(){
+  const h=parseFloat(document.getElementById('bmiHeight').value)/100,w=parseFloat(document.getElementById('bmiWeight').value);
+  if(!h||!w){showToast('Enter valid stats','fa-exclamation-triangle');return}
+  const bmi=w/(h*h),v=bmi.toFixed(1);document.getElementById('bmiValue').textContent=v;
+  let cat,pos,c;if(bmi<18.5){cat='Underweight';pos=7;c='#eab308'}else if(bmi<25){cat='Healthy';pos=28;c='#22c55e'}else if(bmi<30){cat='Overweight';pos=58;c='#ef4444'}else{cat='Obese';pos=88;c='#dc2626'}
+  document.getElementById('bmiCategory').textContent=cat;document.getElementById('bmiCategory').style.color=c;
+  document.getElementById('bmiDesc').textContent=`BMI: ${v} — ${cat}`;document.getElementById('bmiIndicator').style.left=pos+'%';
+}
+
+/* =========== FAQ =========== */
+function toggleFaq(el){el.closest('.faq-item').classList.toggle('open')}
+
+/* =========== REFER =========== */
+function copyReferCode(){navigator.clipboard.writeText('GYM50-REFER').then(()=>showToast('Referral code copied!','fa-copy'))}
+
+/* =========== LIGHTGALLERY =========== */
+lightGallery(document.getElementById('lightgallery'),{plugins:[lgZoom,lgThumbnail],speed:500,download:!1,counter:!1});
+
+/* =========== AOS =========== */
+AOS.init({duration:900,once:!0,offset:70,easing:'ease-out-cubic'});
+
+/* =========== KEYBOARD =========== */
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('cartPanel').classList.contains('open'))closeCart();else closeMob()}});
+
+/* =========== INIT =========== */
+updateCart();
+</script>
+</body>
+</html>
